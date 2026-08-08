@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Random User Fetching</h1>
+    
+    <div id="user">
+        <!-- The fetched name will appear here -->
+    </div>
+    
+    <button onclick="dataFetch()"> getFetch</button>
+    
+    <script>
+        let userName = document.getElementById('user');
+        
+        async function dataFetch(){
+            try {
+                let response = await fetch('https://randomuser.me/api/');
+                
+                // FIX 1: Use a dot instead of a comma for .json()
+                let data = await response.json(); 
+                
+                // FIX 2: Use "results" (plural) instead of "result"
+                let userData = data.results[0]; 
+                
+                // FIX 3: Close the template literal properly (added last name too)
+                let name = `${userData.name.title} ${userData.name.first}`;
+                let image = userData.picture.medium;
+                
+                // FIX 4: Output the result to the div so you can see it
+                userName.innerHTML = `<img src="${image}"> <h1> ${name} </h1>`
+                
+            } catch(err) {
+                console.error(err);
+                document.write("error on fetching");
+            }
+        }
+    </script>
+</body>
+</html>
